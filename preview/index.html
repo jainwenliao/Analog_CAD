@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Analog_CAD · 设计说明与三主题实拍</title>
+<style>
+:root{
+  --bg:#0d1117; --panel:#151b24; --panel2:#1b222d; --line:rgba(255,255,255,.09);
+  --ink:#e8edf4; --muted:rgba(232,237,244,.72); --dim:rgba(232,237,244,.48);
+  --accent:#5aa7ff; --accent2:#2c6fd8;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:40px 22px 70px;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:22px;margin:0 0 6px;letter-spacing:.4px}
+.sub{color:var(--dim);font-size:12px;margin:0 0 30px}
+h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);
+  margin:38px 0 14px;font-weight:600}
+p{color:var(--muted);font-size:13px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 12px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+figcaption b{color:var(--ink);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:600;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+code{font-family:"JetBrains Mono","DejaVu Sans Mono",monospace;font-size:12px;
+  background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;vertical-align:middle}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;
+  overflow:auto;font-family:"JetBrains Mono","DejaVu Sans Mono",monospace;font-size:12px;
+  color:var(--muted);line-height:1.65}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Analog_CAD · 设计说明</h1>
+  <p class="sub">PyQt5 液态玻璃工作区 0.3.0 · 深色单强调色 · 直角窗口 · 下面是 1440×900 的真实渲染截图（非手绘 mock）</p>
+
+  <h2>三套主题</h2>
+  <div class="grid">
+    <figure><img src="graphite.png" alt="Graphite"><figcaption><b>Graphite / 石墨</b> · 默认。中性深灰 + 冷蓝强调 <code>#5AA7FF</code></figcaption></figure>
+    <figure><img src="violet.png" alt="Violet"><figcaption><b>Violet / 深紫</b> · 中性偏紫画布 + 紫强调 <code>#A78BFF</code></figcaption></figure>
+    <figure><img src="aqua.png" alt="Aqua"><figcaption><b>Aqua / 极光青</b> · 中性偏青画布 + 薄荷青强调 <code>#4FE3C1</code></figcaption></figure>
+  </div>
+
+  <h2>为什么去掉了金色</h2>
+  <p>原 <code>amber</code> 主题用的是 <code>#FFE48A → #FF9E22</code> 的琥珀金。问题不在"好不好看"，而在深色工程界面里：金色和 warning/danger 语义色同属暖黄区，状态一多就分不清"这是强调还是告警"；同时金色明度高、饱和度大，会把注意力从数据本身抢走。现在每套主题只有一个强调色，暖色只留给真正需要注意的东西。</p>
+
+  <h2>设计令牌</h2>
+  <table>
+    <tr><th>令牌</th><th>Graphite</th><th>Violet</th><th>Aqua</th><th>用途</th></tr>
+    <tr><td>canvas</td><td><span class="sw" style="background:#10141b"></span>#10141B</td><td><span class="sw" style="background:#131019"></span>#131019</td><td><span class="sw" style="background:#0d1519"></span>#0D1519</td><td>窗口画布</td></tr>
+    <tr><td>accent</td><td><span class="sw" style="background:#5aa7ff"></span>#5AA7FF</td><td><span class="sw" style="background:#a78bff"></span>#A78BFF</td><td><span class="sw" style="background:#4fe3c1"></span>#4FE3C1</td><td>主操作 / 选中态</td></tr>
+    <tr><td>text</td><td colspan="3"><span class="sw" style="background:#e8edf4"></span>#E8EDF4 · muted 76% · dim 50%</td><td>正文 / 次要 / 提示</td></tr>
+    <tr><td>success</td><td colspan="3"><span class="sw" style="background:#4ade9b"></span>#4ADE9B &nbsp; warning <span class="sw" style="background:#ffa35c"></span>#FFA35C &nbsp; danger <span class="sw" style="background:#ff7b8a"></span>#FF7B8A</td><td>仅状态处使用</td></tr>
+    <tr><td>radius</td><td colspan="3">sm 6 · md 8 · lg 10 · <b>窗口 0</b></td><td>直角窗口，圆角只给卡片</td></tr>
+    <tr><td>metrics</td><td colspan="3">nav 236 · control h 34 · menubar 30 · blur 14 · saturation 1.10</td><td>桌面软件密度</td></tr>
+  </table>
+
+  <h2>主界面结构</h2>
+<pre>标题栏   logo · Analog_CAD          [ Graphite / 石墨 ▸ ]   —  □  ×
+菜单栏   File   Edit   View   Tools   Help
+─────────────────────────────────────────────────────────────
+导航     MODULES              │  页面
+         搜索模块…            │  WORKSPACE · VERIFY / LAYOUT / SIMULATE
+         ▾ Verify &amp; RC   2 ▸  │  Design workspace
+             · PEX          │  [ Open PEX run            → ]
+             · Flow Monitor │  [ Flow monitor             → ]
+         ▸ Schematic     2 ▸  │  …卡片 / 分段 / 进度
+状态栏   Ready · Style: Graphite            Ctrl+K find a module</pre>
+
+  <h2>菜单栏（含子菜单）</h2>
+  <p>菜单栏是 <code>QMenuBar</code> + <code>QMenu</code> 的三层嵌套：<code>View → Modules → 分组 → 页面</code>；风格切换用 <code>QActionGroup</code> 单选，导航/动画用 checkable action。结构、样式表子控件与踩过的坑整理在仓库根目录的 <code>MENUBAR.md</code>。</p>
+
+  <h2>改动清单</h2>
+  <table>
+    <tr><th>需求</th><th>落地</th></tr>
+    <tr><td>配色更清晰</td><td>中性深色画布 + 高亮文字 + 单一强调色；玻璃填充降到 <code>card_fill 0.05 / rim 0.11</code>；<code>GlassLabel</code> 不再画底板（去掉标题后的横向亮条）</td></tr>
+    <tr><td>去掉金色</td><td>删除 <code>amber</code>，新增 <code>graphite</code> 为默认；所有 SVG 图标加载时单色化，金色 emoji 一并去掉</td></tr>
+    <tr><td>去掉主界面四个圆角</td><td>窗口外边距 16 → 0，<code>GlassShell</code> 半径 0，移除窗口级多层外发光</td></tr>
+    <tr><td>三个风格按钮只留一个</td><td>标题栏改为一枚 <code>GlassButton</code>（调色板图标 + 当前主题 + 箭头），点击弹主题菜单；仪表盘里的 3 个风格 chip 删除</td></tr>
+    <tr><td>优化菜单栏</td><td>新增 <code>GlassMenuBar</code>（30px、底部发丝线）+ 弹层 QSS（实色底、单选方块、分隔线、子菜单箭头）；<code>Verify &amp; RC</code> 的 <code>&amp;</code> 转义修复</td></tr>
+  </table>
+
+  <footer>截图由 <code>QT_QPA_PLATFORM=windows</code> + <code>WA_DontShowOnScreen</code> + <code>window.grab()</code> 在 1440×900 下生成；三套主题同一份组件树，只换令牌。</footer>
+</div>
+</body>
+</html>

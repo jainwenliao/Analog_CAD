@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <filter id="darkGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceGraphic" stdDeviation="0.8" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter><linearGradient id="simulationGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#46e0f8" />
+      <stop offset="1" stop-color="#619dfe" />
+    </linearGradient>
+  </defs>
+  <g filter="url(#darkGlow)"><rect x="3.5" y="3.5" width="17" height="17" rx="2.4" fill="url(#simulationGrad)" />
+  <path d="M6 14h3l1.8-5 2.5 8 1.7-5h3" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g></svg>

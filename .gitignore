@@ -1,0 +1,15 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local agent workspace (memory / logs), keep on this machine only
+.workbuddy/
+
+# Editor / OS noise
+.DS_Store
+*.swp
+*.swo
+*~

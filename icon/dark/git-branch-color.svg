@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <filter id="darkGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceGraphic" stdDeviation="0.8" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter><linearGradient id="branchGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fb99cc" />
+      <stop offset="1" stop-color="#ff9ba9" />
+    </linearGradient>
+  </defs>
+  <g filter="url(#darkGlow)"><circle cx="6" cy="6" r="2.2" fill="url(#branchGrad)" />
+  <circle cx="6" cy="18" r="2.2" fill="url(#branchGrad)" />
+  <circle cx="18" cy="9" r="2.2" fill="url(#branchGrad)" />
+  <path d="M6 8.2v7.6M6 11.5c4 0 5.5-2.5 9.5-2.5" fill="none" stroke="url(#branchGrad)" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M18 11.2c0 2.8-2 5-4.5 5" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round" />
+</g></svg>
